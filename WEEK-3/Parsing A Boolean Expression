@@ -1,0 +1,41 @@
+class Solution {
+    private int idx = 0;
+
+    public boolean parseBoolExpr(String expression) {
+        idx = 0;
+        return parse(expression);
+    }
+
+    private boolean parse(String expr) {
+        char c = expr.charAt(idx++);
+
+        if (c == 't') {
+            return true;
+        }
+        if (c == 'f') {
+            return false;
+        }
+
+        // Skip '(' after operator ('!', '&', or '|')
+        idx++;
+
+        boolean result = parse(expr);
+        while (expr.charAt(idx) == ',') {
+            idx++; // Skip ','
+            boolean nextVal = parse(expr);
+            if (c == '&') {
+                result = result && nextVal;
+            } else if (c == '|') {
+                result = result || nextVal;
+            }
+        }
+
+        // Skip ')'
+        idx++;
+
+        if (c == '!') {
+            return !result;
+        }
+        return result;
+    }
+}

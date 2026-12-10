@@ -1,0 +1,46 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+class Solution {
+    private final Map<String, List<Integer>> memo = new HashMap<>();
+
+    public List<Integer> diffWaysToCompute(String expression) {
+        if (memo.containsKey(expression)) {
+            return new ArrayList<>(memo.get(expression));
+        }
+
+        List<Integer> results = new ArrayList<>();
+
+        for (int i = 0; i < expression.length(); i++) {
+            char c = expression.charAt(i);
+            if (c == '+' || c == '-' || c == '*') {
+                String leftExpr = expression.substring(0, i);
+                String rightExpr = expression.substring(i + 1);
+
+                List<Integer> leftVals = diffWaysToCompute(leftExpr);
+                List<Integer> rightVals = diffWaysToCompute(rightExpr);
+
+                for (int a : leftVals) {
+                    for (int b : rightVals) {
+                        if (c == '+') {
+                            results.add(a + b);
+                        } else if (c == '-') {
+                            results.add(a - b);
+                        } else {
+                            results.add(a * b);
+                        }
+                    }
+                }
+            }
+        }
+
+        if (results.isEmpty()) {
+            results.add(Integer.parseInt(expression));
+        }
+
+        memo.put(expression, results);
+        return new ArrayList<>(results);
+    }
+}

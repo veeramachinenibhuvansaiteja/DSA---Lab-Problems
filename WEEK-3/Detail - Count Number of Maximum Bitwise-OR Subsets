@@ -1,0 +1,31 @@
+class Solution {
+    private int maxOr;
+    private int count;
+
+    public int countMaxOrSubsets(int[] nums) {
+        maxOr = 0;
+        count = 0;
+
+        for (int num : nums) {
+            maxOr |= num;
+        }
+
+        dfs(nums, 0, 0);
+        return count;
+    }
+
+    private void dfs(int[] nums, int idx, int currentOr) {
+        if (idx == nums.length) {
+            if (currentOr == maxOr) {
+                count++;
+            }
+            return;
+        }
+
+        // Include nums[idx]
+        dfs(nums, idx + 1, currentOr | nums[idx]);
+
+        // Exclude nums[idx]
+        dfs(nums, idx + 1, currentOr);
+    }
+}

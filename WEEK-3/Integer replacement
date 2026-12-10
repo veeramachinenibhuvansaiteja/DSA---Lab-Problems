@@ -1,0 +1,19 @@
+class Solution {
+    public int integerReplacement(int n) {
+        long val = n;
+        int steps = 0;
+
+        while (val > 1L) {
+            if ((val & 1L) == 0L) {
+                val >>= 1;
+            } else if (val == 3L || (val & 3L) == 1L) {
+                val--;
+            } else {
+                val++;
+            }
+            steps++;
+        }
+
+        return steps;
+    }
+}

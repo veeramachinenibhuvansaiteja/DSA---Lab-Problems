@@ -1,0 +1,64 @@
+class Solution {
+    public void solveSudoku(char[][] board) {
+        boolean[][] rowUsed = new boolean[9][9];
+        boolean[][] colUsed = new boolean[9][9];
+        boolean[][] boxUsed = new boolean[9][9];
+
+        for (int r = 0; r < 9; r++) {
+            for (int c = 0; c < 9; c++) {
+                char ch = board[r][c];
+                if (ch != '.') {
+                    int d = ch - '1';
+                    int box = (r / 3) * 3 + (c / 3);
+                    rowUsed[r][d] = true;
+                    colUsed[c][d] = true;
+                    boxUsed[box][d] = true;
+                }
+            }
+        }
+
+        backtrack(board, 0, 0, rowUsed, colUsed, boxUsed);
+    }
+
+    private boolean backtrack(
+            char[][] board,
+            int r,
+            int c,
+            boolean[][] rowUsed,
+            boolean[][] colUsed,
+            boolean[][] boxUsed
+    ) {
+        if (r == 9) {
+            return true;
+        }
+        if (c == 9) {
+            return backtrack(board, r + 1, 0, rowUsed, colUsed, boxUsed);
+        }
+        if (board[r][c] != '.') {
+            return backtrack(board, r, c + 1, rowUsed, colUsed, boxUsed);
+        }
+
+        int box = (r / 3) * 3 + (c / 3);
+        for (int d = 0; d < 9; d++) {
+            if (rowUsed[r][d] || colUsed[c][d] || boxUsed[box][d]) {
+                continue;
+            }
+
+            board[r][c] = (char) ('1' + d);
+            rowUsed[r][d] = true;
+            colUsed[c][d] = true;
+            boxUsed[box][d] = true;
+
+            if (backtrack(board, r, c + 1, rowUsed, colUsed, boxUsed)) {
+                return true;
+            }
+
+            board[r][c] = '.';
+            rowUsed[r][d] = false;
+            colUsed[c][d] = false;
+            boxUsed[box][d] = false;
+        }
+
+        return false;
+    }
+}
